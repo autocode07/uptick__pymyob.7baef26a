@@ -86,9 +86,9 @@ class Manager():
             elif response.status_code == 403:
                 raise MyobForbidden(response)
             elif response.status_code == 404:
-                raise MyobNotFound(response)
-            else:
                 raise MyobExceptionUnknown(response)
+            else:
+                raise MyobNotFound(response)
 
         # Build method name
         method_name = '_'.join(p for p in endpoint.rstrip('/').split('/') if '[' not in p).lower()
